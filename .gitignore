@@ -1,0 +1,8 @@
+# Dane wrażliwe — nie commitować
+config.json
+token.json
+
+# Dane ofert użytkownika
+oferty.json
+allegro_generator_dane.json
+woocommerce_import.csv

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allegro Offer Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafafa;--card:#fff;--input:#f4f5f7;--hover:#f0f1f3;--asoft:#fff8eb;--brd:#e5e7eb;--text:#1a1a1a;--t2:#6b7280;--t3:#9ca3af;--acc:#f59e0b;--adk:#d97706;--abg:rgba(245,158,11,.1);--abd:rgba(245,158,11,.3);--red:#ef4444;--rbg:#fef2f2;--grn:#22c55e;--gbg:#f0fdf4;--blu:#3b82f6;--bbg:#eff6ff;--r:10px;--rs:6px;--f:'DM Sans',-apple-system,'Segoe UI',sans-serif;--m:'JetBrains Mono','Consolas',monospace}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--f);background:var(--bg);color:var(--text);min-height:100vh}button{font-family:inherit;cursor:pointer}input,textarea,select{font-family:inherit}
+.app{max-width:860px;margin:0 auto;padding-bottom:60px}
+.hdr{padding:24px 20px 20px}.hdr-r{display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:10px}.li{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px}.lt{font-size:17px;font-weight:700}.lt span{color:var(--adk)}.ls{font-size:11px;color:var(--t3);margin-top:1px}
+.tabs{display:flex;gap:2px;padding:0 20px;margin-bottom:20px;overflow-x:auto}.tab{padding:9px 16px;font-size:13px;font-weight:600;background:none;border:none;color:var(--t3);border-radius:8px;transition:all .15s;white-space:nowrap}.tab:hover{color:var(--t2);background:var(--hover)}.tab.a{color:var(--adk);background:var(--asoft)}.bdg{display:inline-block;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;background:var(--input);color:var(--t3);font-weight:700}.tab.a .bdg{background:var(--abg);color:var(--adk)}
+.ct{padding:0 20px}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);margin-bottom:10px;overflow:hidden}.ch{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}.cb{padding:4px 18px 18px;border-top:1px solid var(--brd)}
+.cn{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--input);color:var(--t3);margin-right:12px;flex-shrink:0}.cn.ok{background:var(--acc);color:#fff}
+.fl{margin-bottom:12px}.fl>label{display:block;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:5px}.vt{font-family:var(--m);font-size:11px;color:var(--adk);background:var(--abg);padding:1px 5px;border-radius:3px;margin-left:4px}
+.fi{width:100%;padding:9px 12px;font-size:13px;background:var(--input);border:1.5px solid transparent;border-radius:var(--rs);color:var(--text);outline:none;transition:border-color .15s}.fi:focus{border-color:var(--acc);background:#fff;box-shadow:0 0 0 3px var(--abg)}.fi::placeholder{color:var(--t3)}.fi.mo{font-family:var(--m);font-size:12px}
+select.fi{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239CA3AF' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.hint{font-size:11px;color:var(--t3);margin-top:3px}.hint code{font-family:var(--m);font-size:10px;background:var(--input);padding:1px 4px;border-radius:3px}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;font-size:12px;font-weight:600;border-radius:var(--rs);border:1.5px solid var(--brd);background:var(--card);color:var(--t2);transition:all .15s}.btn:hover{border-color:#d1d5db;color:var(--text);background:var(--hover)}.ba{background:var(--acc);border-color:var(--acc);color:#fff}.ba:hover{background:var(--adk)}.bd{color:var(--red)}.bd:hover{background:var(--rbg)}.bs{padding:5px 10px;font-size:11px}.bg{border-color:transparent;background:transparent}.bg:hover{background:var(--input)}
+.btn-add{width:100%;padding:14px;font-size:13px;font-weight:600;border:2px dashed var(--brd);background:transparent;color:var(--t3);border-radius:var(--r);transition:all .2s}.btn-add:hover{border-color:var(--acc);color:var(--adk);background:var(--asoft)}
+.si{display:flex;align-items:stretch;background:var(--card);border:1.5px solid var(--brd);border-radius:var(--rs);margin-bottom:8px;overflow:hidden}.si:hover{border-color:#d1d5db}.si.dov{border-color:var(--acc);background:var(--asoft)}
+.sg{width:32px;display:flex;align-items:center;justify-content:center;cursor:grab;color:var(--t3);background:var(--input);font-size:12px;flex-shrink:0;border-right:1px solid var(--brd);user-select:none}.sg:active{cursor:grabbing}
+.sm{flex:1;padding:10px 12px;min-width:0}.stp{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.stb{font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 7px;border-radius:4px}.t-t{background:var(--bbg);color:var(--blu)}.t-i{background:var(--abg);color:var(--adk)}.t-ti{background:var(--gbg);color:var(--grn)}
+.rte{min-height:80px;padding:10px 12px;background:var(--input);border:1.5px solid transparent;border-radius:6px;font-size:13px;line-height:1.6;color:var(--text);outline:none;transition:border-color .15s}.rte:focus{border-color:var(--acc);background:#fff;box-shadow:0 0 0 3px var(--abg)}
+.rte h1,.rte h2{margin:8px 0 4px}.rte h1{font-size:18px}.rte h2{font-size:15px}.rte p{margin:3px 0}.rte ul,.rte ol{padding-left:20px;margin:4px 0}
+.toolbar{display:flex;gap:2px;margin-bottom:4px;flex-wrap:wrap;position:relative}.toolbar button{padding:3px 8px;font-size:11px;font-weight:600;background:var(--input);border:1px solid var(--brd);border-radius:4px;color:var(--t2);cursor:pointer}.toolbar button:hover{background:var(--hover);color:var(--text)}
+/* Variable picker dropdown */
+.vp{position:absolute;top:100%;left:0;z-index:50;background:var(--card);border:1.5px solid var(--brd);border-radius:var(--rs);box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:220px;padding:6px;margin-top:4px}
+.vp-item{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:4px;cursor:pointer;font-size:12px;transition:background .1s}.vp-item:hover{background:var(--asoft)}
+.vp-key{font-family:var(--m);font-size:11px;font-weight:600;color:var(--adk);background:var(--abg);padding:1px 6px;border-radius:3px}
+.vp-label{color:var(--t2)}
+.io{display:flex;flex-wrap:wrap;gap:5px}.ioi{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--asoft);color:var(--adk);border:1.5px solid var(--abd);cursor:grab;transition:all .15s}.ioi:active{cursor:grabbing;transform:scale(1.08)}.ioi.dov{background:var(--acc);color:#fff}
+.io-avail{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--input);color:var(--t3);border:1.5px dashed var(--brd);cursor:pointer;transition:all .15s}.io-avail:hover{border-color:var(--acc);color:var(--adk);background:var(--asoft)}
+.pr{display:flex;align-items:center;gap:8px;margin-bottom:4px;padding:4px 0}.pn{min-width:30px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:var(--input);color:var(--t3)}.pn.id{background:var(--abg);color:var(--adk)}
+.pf{background:#fff;border:1px solid var(--brd);border-radius:var(--r);padding:24px;max-height:600px;overflow-y:auto;font-size:14px;line-height:1.7}.pf h1{font-size:20px;margin:12px 0}.pf h2{font-size:17px;margin:16px 0 8px}.pf img{max-width:100%;border-radius:6px;margin:10px 0;background:#f5f5f5;min-height:60px}.pf ul,.pf ol{padding-left:24px}.pf li{margin:3px 0}.pf p{margin:5px 0}
+.info{padding:12px 16px;border-radius:var(--rs);font-size:12px;line-height:1.5;margin-bottom:12px}.ia{background:var(--asoft);border:1px solid var(--abd);color:#92400e}.ig{background:var(--gbg);border:1px solid rgba(34,197,94,.25);color:#166534}.ib{background:var(--bbg);border:1px solid rgba(59,130,246,.25);color:#1e40af}
+.jb{background:var(--input);border:1px solid var(--brd);border-radius:var(--r);max-height:350px;overflow:auto;padding:16px;font-family:var(--m);font-size:11px;color:var(--t2);white-space:pre-wrap;word-break:break-all;line-height:1.6}
+.tag{display:inline-block;padding:3px 8px;font-size:11px;border-radius:5px;font-weight:600;background:var(--abg);color:var(--adk)}
+.tc{background:var(--card);border:1.5px solid var(--brd);border-radius:var(--r);padding:16px 18px;margin-bottom:8px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:space-between}.tc:hover{border-color:var(--abd);transform:translateY(-1px)}.tci{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-right:14px;flex-shrink:0;background:var(--asoft)}
+.sb{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--brd);padding:10px 20px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--t2);z-index:100}
+.dv{height:1px;background:var(--brd);margin:16px 0}.fb{display:flex;align-items:center;justify-content:space-between}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.g2{grid-template-columns:1fr}}
+.es{text-align:center;padding:50px 20px}.es-i{font-size:48px;margin-bottom:12px}.es-s{font-size:13px;color:var(--t3)}
+.ar{font-size:18px;color:var(--t3);transition:transform .2s;margin-left:10px}.ar.o{transform:rotate(180deg)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const LS='allegro_gen_v6',IC=['📦','💡','🪞','🛋️','🔲','🏷️','⭐','🎨','🔧','🌿'];
+let S={templates:[],tid:null,offers:[],tab:'templates',eo:null,po:null};
+let openVarPicker=null; // which section has var picker open
+
+function sv(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function ld(){try{const d=JSON.parse(localStorage.getItem(LS));if(d&&d.templates){S.templates=d.templates||[];S.tid=d.tid||null;S.offers=d.offers||[];S.tab=d.tab||'templates';S.eo=d.eo||null;S.po=d.po||null}}catch(e){}}
+function saveFile(){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='allegro_generator_dane.json';a.click()}
+function loadFile(){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(d.templates){Object.assign(S,d);sv();R();toast('Dane wczytane!')}}catch(err){alert(err.message)}};r.readAsText(f)};i.click()}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const H=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const strip=s=>String(s||'').replace(/<[^>]*>/g,'');
+// Sanitize variable key: uppercase, ASCII only, underscores
+function sanKey(s){return s.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/Ł/g,'L').replace(/ł/g,'l').replace(/[^A-Z0-9_]/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'')}
+let _tt;function toast(m){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.style.cssText='position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;z-index:200;transition:opacity .3s;';e.textContent=m;e.style.opacity='1';clearTimeout(_tt);_tt=setTimeout(()=>e.style.opacity='0',2500)}
+
+function mkT(){return{id:uid(),name:'Nowy szablon',icon:IC[Math.floor(Math.random()*IC.length)],baseUrl:'https://stolarniapika.sklep.pl/wp-content/uploads/2026/03/',imageExt:'.png',imageCount:12,imageOrderInDesc:[],variables:[],sections:[]}}
+function mkO(tid,t){const v={};(t.variables||[]).forEach(x=>v[x.key]='');return{id:uid(),templateId:tid,offerId:'',imageFolder:'',variables:v,zdjecia:[],exported:true}}
+function gT(id){return S.templates.find(t=>t.id===id)}
+function aT(){return gT(S.tid)}
+function oF(tid){return S.offers.filter(o=>o.templateId===tid)}
+function bU(t,o){if(o.zdjecia?.length>0&&o.zdjecia.some(u=>u?.trim()))return o.zdjecia;const b=(t.baseUrl||'').replace(/\/+$/,''),f=(o.imageFolder||'').replace(/^\/+|\/+$/g,''),x=t.imageExt||'.png',u=[];for(let i=1;i<=(t.imageCount||12);i++)u.push(f?`${b}/${f}/${i}${x}`:`${b}/${i}${x}`);return u}
+
+function cleanVars(html){
+  let s=html;
+  // Strip inline styles, classes
+  s=s.replace(/\s*style="[^"]*"/gi,'');
+  s=s.replace(/\s*class="[^"]*"/gi,'');
+  // Unwrap meaningless tags
+  s=s.replace(/<span[^>]*>(.*?)<\/span>/gi,'$1');
+  s=s.replace(/<font[^>]*>(.*?)<\/font>/gi,'$1');
+  s=s.replace(/<div[^>]*>/gi,'<p>');
+  s=s.replace(/<\/div>/gi,'</p>');
+  // Remove <br>
+  s=s.replace(/<br\s*\/?>/gi,'');
+  // Fix: <p><ol>...</ol></p> → <ol>...</ol> (Allegro rejects ol/ul inside p)
+  s=s.replace(/<p>\s*(<(?:ol|ul)[\s>])/gi,'$1');
+  s=s.replace(/(<\/(?:ol|ul)>)\s*<\/p>/gi,'$1');
+  // Also fix <p><li> (shouldn't happen but just in case)
+  s=s.replace(/<p>\s*(<li[\s>])/gi,'$1');
+  s=s.replace(/(<\/li>)\s*<\/p>/gi,'$1');
+  // Remove empty <p></p>
+  s=s.replace(/<p>\s*<\/p>/gi,'');
+  // Remove empty spans
+  s=s.replace(/<span[^>]*><\/span>/gi,'');
+  // Fix browser splitting {{VAR}} across tags
+  s=s.replace(/(\{)\s*(<[^>]*>)\s*(\{)/g,'$1$3');
+  s=s.replace(/(\})\s*(<[^>]*>)\s*(\})/g,'$1$3');
+  s=s.replace(/\{\{([^}]*(?:\}[^}])*[^}]*)\}\}/g, m => m.replace(/<[^>]*>/g,''));
+  return s;
+}
+
+function bD(t,o){
+  // Sync variables: ensure offer has all template variables
+  (t.variables||[]).forEach(v=>{if(!(v.key in o.variables))o.variables[v.key]=''});
+  const u=bU(t,o),ord=t.imageOrderInDesc||[];let ii=0;const sec=[];
+  t.sections.forEach(s=>{const it=[];
+    if(s.type==='text'||s.type==='text+image'){
+      let c=cleanVars(s.content||'');
+      (t.variables||[]).forEach(v=>{
+        const val=o.variables[v.key]||'';
+        if(val.trim()) c=c.split('{{'+v.key+'}}').join(val);
+      });
+      it.push({type:'TEXT',content:c})
+    }
+    if(s.type==='image'||s.type==='text+image'){
+      let url='BRAK';if(ii<ord.length){const n=ord[ii];if(n>0&&n<=u.length)url=u[n-1];ii++}
+      it.push({type:'IMAGE',url})
+    }
+    sec.push({items:it})
+  });
+  return{sections:sec}
+}
+
+function saveRTEs(t){if(!t)return;t.sections.forEach(s=>{const el=document.getElementById('rte-'+s.id);if(el)s.content=el.innerHTML});sv()}
+function gJ(t){saveRTEs(t);const ofs=oF(t.id).filter(o=>o.exported!==false);return JSON.stringify({_komentarz:`Szablon: ${t.name}`,opis_wzorcowy:null,oferty:ofs.map(o=>({offer_id:o.offerId,opis:bD(t,o),zdjecia:bU(t,o)}))},null,2)}
+function isc(t){return t.sections.filter(s=>s.type==='image'||s.type==='text+image').length}
+
+// RTE
+function rC(cmd,val){document.execCommand(cmd,false,val||null)}
+function rW(tag){if(tag==='h1'||tag==='h2'||tag==='p')rC('formatBlock','<'+tag+'>');else if(tag==='b')rC('bold');else if(tag==='ul')rC('insertUnorderedList');else if(tag==='ol')rC('insertOrderedList')}
+function rSv(sid){const el=document.getElementById('rte-'+sid);if(!el)return;const t=aT();if(!t)return;const s=t.sections.find(x=>x.id===sid);if(s)s.content=el.innerHTML;sv()}
+
+// Variable picker: toggle dropdown for section by ID
+function toggleVP(sid){
+  if(openVarPicker===sid){openVarPicker=null}else{openVarPicker=sid}
+  document.querySelectorAll('.vp').forEach(el=>el.remove());
+  if(openVarPicker!==null){
+    const t=aT();if(!t||!t.variables.length)return;
+    const toolbar=document.getElementById('tb-'+sid);
+    if(!toolbar)return;
+    const div=document.createElement('div');
+    div.className='vp';
+    div.innerHTML=t.variables.map(v=>`<div class="vp-item" onclick="pickVar('${sid}','${v.key}')"><span class="vp-label">${H(v.label)}</span><span class="vp-key">{{${v.key}}}</span></div>`).join('')+`<div style="padding:4px 10px;font-size:11px;color:var(--t3);border-top:1px solid var(--brd);margin-top:4px">Kliknij zmienną aby wstawić</div>`;
+    toolbar.appendChild(div);
+  }
+}
+
+function pickVar(sid,key){
+  const el=document.getElementById('rte-'+sid);
+  if(el){
+    el.focus();
+    const text='{{'+key+'}}';
+    if(!document.execCommand('insertText',false,text)){
+      document.execCommand('insertHTML',false,text);
+    }
+  }
+  openVarPicker=null;
+  document.querySelectorAll('.vp').forEach(el=>el.remove());
+}
+
+// Close var picker on outside click
+document.addEventListener('click',e=>{
+  if(openVarPicker!==null&&!e.target.closest('.toolbar')){
+    openVarPicker=null;
+    document.querySelectorAll('.vp').forEach(el=>el.remove());
+  }
+});
+
+// ======== RENDER ========
+function R(){
+  const a=document.getElementById('app'),t=aT(),of=t?oF(t.id):[];
+  if(S.tab==='editor'&&t)saveRTEs(t);
+  openVarPicker=null;
+
+  a.innerHTML=`
+<div class="hdr"><div class="hdr-r"><div class="logo"><div class="li">A</div><div><div class="lt"><span>Allegro</span> Offer Generator</div><div class="ls">Szablony · Zmienne · Auto-zdjęcia · Eksport</div></div></div><div style="display:flex;gap:6px"><button class="btn bs" onclick="saveFile()">💾 Zapisz</button><button class="btn bs" onclick="loadFile()">📂 Wczytaj</button></div></div></div>
+<div class="tabs">
+  <button class="tab ${S.tab==='templates'?'a':''}" onclick="sw('templates')">Szablony<span class="bdg">${S.templates.length}</span></button>
+  ${t?`<button class="tab ${S.tab==='editor'?'a':''}" onclick="sw('editor')">Edytor</button>
+  <button class="tab ${S.tab==='offers'?'a':''}" onclick="sw('offers')">Oferty<span class="bdg">${of.length}</span></button>
+  <button class="tab ${S.tab==='preview'?'a':''}" onclick="sw('preview')">Podgląd</button>
+  <button class="tab ${S.tab==='export'?'a':''}" onclick="sw('export')">Eksport</button>`:''}
+</div>
+<div class="ct" id="ct"></div>
+<div class="sb">💡 <b>Zapisz</b> dane do pliku → kopiuj razem z HTML na nowy komputer → <b>Wczytaj</b></div>`;
+
+  const ct=document.getElementById('ct');
+  if(S.tab==='templates') ct.innerHTML=rTL();
+  else if(S.tab==='editor'&&t) ct.innerHTML=rEd(t);
+  else if(S.tab==='offers'&&t) ct.innerHTML=rOf(t,of);
+  else if(S.tab==='preview'&&t) ct.innerHTML=rPv(t);
+  else if(S.tab==='export'&&t) ct.innerHTML=rEx(t);
+  else ct.innerHTML='';
+
+  if(S.tab==='editor'&&t){t.sections.forEach(s=>{const el=document.getElementById('rte-'+s.id);if(el&&!el._init){el.innerHTML=s.content||'';el._init=true;el.addEventListener('input',()=>rSv(s.id));el.addEventListener('paste',e=>{e.preventDefault();let html=e.clipboardData.getData('text/html')||e.clipboardData.getData('text/plain');if(html){html=html.replace(/\s*style="[^"]*"/gi,'');html=html.replace(/\s*class="[^"]*"/gi,'');html=html.replace(/<span[^>]*>(.*?)<\/span>/gi,'$1');html=html.replace(/<font[^>]*>(.*?)<\/font>/gi,'$1');html=html.replace(/<div[^>]*>/gi,'<p>');html=html.replace(/<\/div>/gi,'</p>');html=html.replace(/<br\s*\/?>/gi,'');document.execCommand('insertHTML',false,html)}})}})}
+  sv();
+}
+
+// ---- Templates List ----
+function rTL(){
+  let html=`<div class="fb" style="margin-bottom:16px"><div><div style="font-size:16px;font-weight:700">Twoje szablony</div><div style="font-size:12px;color:var(--t3);margin-top:2px">Każdy szablon = osobny typ produktu</div></div><div style="display:flex;gap:6px"><button class="btn" onclick="impTF()">📥 Import</button><button class="btn ba" onclick="addT()">+ Nowy szablon</button></div></div>`;
+  if(S.templates.length===0){
+    html+='<div class="es"><div class="es-i">📦</div><div class="es-s">Kliknij „+ Nowy szablon"</div></div>';
+  } else {
+    for(const t of S.templates){
+      const oc=oF(t.id).length;
+      html+=`<div class="tc" onclick="selT('${t.id}')"><div style="display:flex;align-items:center"><div class="tci">${t.icon||'📦'}</div><div><div style="font-size:14px;font-weight:600">${H(t.name)}</div><div style="font-size:11px;color:var(--t3);margin-top:2px">${t.sections.length} sekcji · ${t.variables.length} zmiennych · ${oc} ofert</div></div></div><div style="display:flex;gap:4px" onclick="event.stopPropagation()"><button class="btn bs bg" onclick="expT('${t.id}')">📤</button><button class="btn bs bg" onclick="dupT('${t.id}')">⧉</button><button class="btn bs bg bd" onclick="delT('${t.id}')">✕</button></div></div>`;
+    }
+  }
+  return html;
+}
+
+// ---- Editor ----
+function rEd(t){
+  const ic=isc(t),ord=t.imageOrderInDesc||[],used=new Set(ord),avail=[];
+  for(let i=1;i<=t.imageCount;i++)if(!used.has(i))avail.push(i);
+
+  let html=`<div style="font-size:16px;font-weight:700;margin-bottom:16px">✏️ ${H(t.name)}</div>
+<div class="card" style="cursor:default"><div style="padding:16px 18px"><div style="font-size:13px;font-weight:600;margin-bottom:12px">⚙️ Ustawienia</div><div class="g2">
+<div class="fl"><label>Nazwa</label><input class="fi" value="${H(t.name)}" onchange="uT('name',this.value)"></div>
+<div class="fl"><label>Ikona</label><select class="fi" onchange="uT('icon',this.value)">${IC.map(i=>`<option value="${i}" ${t.icon===i?'selected':''}>${i}</option>`).join('')}</select></div>
+<div class="fl"><label>Bazowy URL zdjęć</label><input class="fi mo" value="${H(t.baseUrl)}" onchange="uT('baseUrl',this.value)"></div>
+<div class="fl"><label>Rozszerzenie</label><select class="fi" onchange="uT('imageExt',this.value)"><option value=".png" ${t.imageExt==='.png'?'selected':''}>PNG</option><option value=".jpg" ${t.imageExt==='.jpg'?'selected':''}>JPG</option><option value=".webp" ${t.imageExt==='.webp'?'selected':''}>WebP</option></select></div>
+<div class="fl"><label>Zdjęć na ofertę</label><input class="fi" type="number" min="1" max="30" value="${t.imageCount}" onchange="uT('imageCount',parseInt(this.value)||12)"></div>
+</div></div></div>
+
+<div class="fb" style="margin-top:20px;margin-bottom:8px"><div style="font-size:14px;font-weight:600">🏷️ Zmienne <span class="tag">${t.variables.length}</span></div><button class="btn bs" onclick="addV()">+ Zmienna</button></div>
+<div class="info ib">Klucze zmiennych = tylko litery i cyfry bez polskich znaków (np. TYTUL, KOLOR). Etykieta może być po polsku.</div>`;
+
+  for(let i=0;i<t.variables.length;i++){
+    const v=t.variables[i];
+    html+=`<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><input class="fi mo" style="width:130px;font-size:12px" value="${H(v.key)}" onchange="uV(${i},'key',sanKey(this.value)||'ZMIENNA');this.value=aT().variables[${i}].key" placeholder="KLUCZ"><input class="fi" style="flex:1" value="${H(v.label)}" onchange="uV(${i},'label',this.value)" placeholder="Etykieta (np. Tytuł)"><input class="fi" style="flex:1" value="${H(v.placeholder)}" onchange="uV(${i},'placeholder',this.value)" placeholder="Podpowiedź"><button class="btn bs bd" onclick="rV(${i})">✕</button></div>`;
+  }
+
+  html+=`<div class="fb" style="margin-top:20px;margin-bottom:8px"><div style="font-size:14px;font-weight:600">📝 Sekcje opisu <span class="tag">${t.sections.length}</span></div><div style="display:flex;gap:4px"><button class="btn bs" onclick="addS('text')">+ Tekst</button><button class="btn bs" onclick="addS('image')">+ Zdjęcie</button><button class="btn bs" onclick="addS('text+image')">+ Tekst+Zdj</button></div></div>
+<div class="info ia">Pisz naturalnie, formatuj przyciskami. Kliknij <b>{{x}}</b> by wybrać zmienną z listy.</div>`;
+
+  for(let i=0;i<t.sections.length;i++){
+    const s=t.sections[i];
+    const tp={'text':['TEKST','t-t'],'image':['ZDJĘCIE','t-i'],'text+image':['TEKST+ZDJ','t-ti']};
+    const[l,c]=tp[s.type]||['?',''];
+    html+=`<div class="si" draggable="true" ondragstart="dS(event,${i})" ondragover="oS(event,${i})" ondrop="pS(event,${i})" ondragleave="lS(event)" ondragend="eS()"><div class="sg">⠿</div><div class="sm"><div class="stp"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;color:var(--t3);font-weight:600">#${i+1}</span><span class="stb ${c}">${l}</span></div><div style="display:flex;gap:3px"><select class="fi" style="width:auto;padding:3px 28px 3px 8px;font-size:11px" onchange="cST(${i},this.value)"><option value="text" ${s.type==='text'?'selected':''}>Tekst</option><option value="image" ${s.type==='image'?'selected':''}>Zdjęcie</option><option value="text+image" ${s.type==='text+image'?'selected':''}>Tekst+Zdj</option></select><button class="btn bs bd" onclick="rS(${i})">✕</button></div></div>`;
+    if(s.type!=='image'){
+      html+=`<div class="toolbar" id="tb-${s.id}"><button onclick="rW('h1')">H1</button><button onclick="rW('h2')">H2</button><button onclick="rW('p')">¶</button><button onclick="rW('b')"><b>B</b></button><button onclick="rW('ul')">• Lista</button><button onclick="rW('ol')">1. Lista</button><button onclick="event.stopPropagation();toggleVP('${s.id}')">{{x}} Zmienna ▾</button></div><div class="rte" id="rte-${s.id}" contenteditable="true"></div>`;
+    } else {
+      html+=`<div style="font-size:12px;color:var(--t3);padding:4px 0">Zdjęcie — przypisz numer poniżej</div>`;
+    }
+    html+=`</div></div>`;
+  }
+  if(t.sections.length===0) html+=`<div style="text-align:center;padding:20px;color:var(--t3);font-size:13px">Dodaj sekcje przyciskami powyżej</div>`;
+
+  if(ic>0){
+    html+=`<div style="margin-top:20px"><div style="font-size:14px;font-weight:600;margin-bottom:4px">🖼️ Zdjęcia w opisie</div><div class="hint" style="margin-bottom:8px">${ic} sekcji ze zdjęciami · ${t.imageCount} dostępnych · Przypisano: ${ord.length}</div>
+<div style="font-size:12px;font-weight:600;color:var(--t2);margin-bottom:6px">Przypisane (przeciągaj / usuń ✕):</div>
+<div style="display:flex;flex-wrap:wrap;gap:5px;min-height:38px;padding:8px;background:var(--input);border-radius:var(--rs);border:1.5px dashed var(--brd)">`;
+    if(!ord.length) html+=`<span style="font-size:11px;color:var(--t3);padding:6px">Kliknij numery poniżej</span>`;
+    for(let i=0;i<ord.length;i++){
+      html+=`<div style="display:flex;align-items:center;gap:1px"><div class="ioi" draggable="true" ondragstart="dI(event,${i})" ondragover="oI(event,${i})" ondrop="pI(event,${i})" ondragleave="lI(event)" ondragend="eI()">${ord[i]}</div><button onclick="rmIO(${i})" style="background:none;border:none;color:var(--red);font-size:10px;cursor:pointer">✕</button></div>`;
+    }
+    html+=`</div><div style="font-size:12px;font-weight:600;color:var(--t2);margin-top:10px;margin-bottom:6px">Dostępne — kliknij aby dodać:</div><div style="display:flex;flex-wrap:wrap;gap:5px">`;
+    if(!avail.length) html+=`<span style="font-size:11px;color:var(--t3)">Wszystkie przypisane</span>`;
+    for(const n of avail) html+=`<div class="io-avail" onclick="addIO(${n})">${n}</div>`;
+    html+=`</div><div style="margin-top:8px;display:flex;gap:4px"><button class="btn bs" onclick="autoIO()">↻ Auto</button><button class="btn bs" onclick="clearIO()">Wyczyść</button></div></div>`;
+  }
+  html+=`<div class="dv"></div><button class="btn" onclick="impDJ()">📥 Import opisu z JSON</button>`;
+  return html;
+}
+
+// ---- Offers ----
+function rOf(t,of){const expCnt=of.filter(o=>o.exported!==false).length;let h=`<div class="fb" style="margin-bottom:16px"><div><div style="font-size:16px;font-weight:700">${H(t.icon||'')} Oferty — ${H(t.name)}</div><div style="font-size:12px;color:var(--t3);margin-top:2px">Warianty produktu · <b style="color:var(--adk)">${expCnt}/${of.length}</b> zaznaczonych do eksportu</div></div><button class="btn ba" onclick="addOf()">+ Dodaj ofertę</button></div>`;
+  if(of.length>0) h+=`<div style="display:flex;gap:6px;margin-bottom:12px"><button class="btn bs" onclick="selAllExp(true)">☑ Zaznacz wszystkie</button><button class="btn bs" onclick="selAllExp(false)">☐ Odznacz wszystkie</button></div>`;
+  if(!of.length){h+='<div class="es"><div class="es-i">🛒</div><div class="es-s">Dodaj ofertę</div></div>';return h}
+  for(let i=0;i<of.length;i++)h+=rOC(of[i],i,t);
+  h+='<button class="btn-add" style="margin-top:10px" onclick="addOf()">+ Kolejna</button>';return h}
+
+function rOC(o,i,t){
+  // Sync: ensure offer has all template variables
+  (t.variables||[]).forEach(v=>{if(!(v.key in o.variables))o.variables[v.key]=''});
+  const ex=S.eo===o.id,fv=Object.values(o.variables).filter(v=>v?.trim()).length,tv=t.variables.length,hf=!!o.imageFolder?.trim(),ok=o.offerId?.trim()&&fv===tv&&hf,u=bU(t,o),exp=o.exported!==false;
+let h=`<div class="card" style="${exp?'':'opacity:0.5'}"><div class="ch" onclick="tOf('${o.id}')"><div style="display:flex;align-items:center"><input type="checkbox" ${exp?'checked':''} onclick="event.stopPropagation();togExp('${o.id}')" style="width:18px;height:18px;margin-right:10px;cursor:pointer;accent-color:var(--acc);flex-shrink:0" title="Zaznacz do eksportu"><div class="cn ${ok?'ok':''}">${i+1}</div><div><div style="font-size:14px;font-weight:600">${o.offerId?'Oferta '+H(o.offerId):'Nowa oferta'}</div><div style="font-size:11px;color:var(--t3);margin-top:2px">Zmienne: ${fv}/${tv} · Folder: ${hf?H(o.imageFolder):'—'} ${ok?'<span style="color:var(--grn)">✓</span>':''} ${exp?'':'<span style="color:var(--red)">— pominięta w eksporcie</span>'}</div></div></div><div style="display:flex;align-items:center"><button class="btn bs bg" onclick="event.stopPropagation();dOf('${o.id}')">⧉</button><button class="btn bs bg bd" onclick="event.stopPropagation();rmOf('${o.id}')">✕</button><span class="ar ${ex?'o':''}">▾</span></div></div>`;
+if(ex){
+  h+=`<div class="cb"><div class="g2" style="margin-top:8px"><div class="fl"><label>ID oferty Allegro</label><input class="fi mo" style="color:var(--adk);font-weight:600" value="${H(o.offerId||'')}" onchange="uOfC('${o.id}','offerId',this.value)" placeholder="np. 9798711923"></div><div class="fl"><label>Folder zdjęć</label><input class="fi mo" value="${H(o.imageFolder||'')}" onchange="uOfC('${o.id}','imageFolder',this.value)" placeholder="np. fi275 sosna"><div class="hint">Podgląd: <code>${H(u[0]||'?')}</code></div></div></div><div class="dv"></div><div style="font-size:13px;font-weight:600;margin-bottom:10px">🏷️ Zmienne</div>`;
+  for(const v of t.variables){
+    h+=`<div class="fl"><label>${H(v.label)} <span class="vt">{{${H(v.key)}}}</span></label><input class="fi" value="${H(o.variables[v.key]||'')}" onchange="uOVC('${o.id}','${v.key}',this.value)" placeholder="${H(v.placeholder)}"></div>`;
+  }
+  h+=`<div class="dv"></div><div style="font-size:13px;font-weight:600;margin-bottom:8px">🖼️ Zdjęcia (${t.imageCount})</div><div style="background:var(--input);border-radius:var(--rs);padding:8px 10px;max-height:200px;overflow-y:auto">`;
+  for(let j=0;j<u.length;j++){const ind=(t.imageOrderInDesc||[]).includes(j+1);h+=`<div class="pr"><div class="pn ${ind?'id':''}">${j+1}</div><div style="flex:1;font-size:11px;font-family:var(--m);color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${H(u[j])}</div>${ind?'<span style="font-size:10px;color:var(--t3)">opis</span>':''}</div>`}
+  h+=`</div><button class="btn bs" style="margin-top:8px" onclick="pvOf('${o.id}')">👁 Podgląd</button></div>`;
+}
+h+=`</div>`;return h}
+
+// ---- Preview ----
+function rPv(t){saveRTEs(t);const of=oF(t.id);if(!of.length)return'<div class="es"><div class="es-s">Dodaj ofertę.</div></div>';const oid=S.po||of[0].id;const o=S.offers.find(x=>x.id===oid)||of[0];const d=bD(t,o);const h=d.sections.map(s=>s.items.map(it=>it.type==='TEXT'?it.content:it.type==='IMAGE'?`<img src="${H(it.url)}" onerror="this.style.background='#eee';this.style.minHeight='80px';this.alt='Nie załadowano'">`:'').join('')).join('');
+return`<div class="fb" style="margin-bottom:12px"><div style="font-size:15px;font-weight:600">Podgląd opisu</div><select class="fi" style="width:auto" onchange="S.po=this.value;R()">${of.map(x=>`<option value="${x.id}" ${x.id===oid?'selected':''}>${x.offerId||'Bez ID'} ${x.imageFolder?'('+x.imageFolder+')':''}</option>`).join('')}</select></div><div class="pf">${h}</div>`}
+
+// ---- Export ----
+function rEx(t){const j=gJ(t),all=oF(t.id),sel=all.filter(o=>o.exported!==false).length;return`<div style="font-size:16px;font-weight:700;margin-bottom:4px">📤 Eksport</div><div style="font-size:12px;color:var(--t3);margin-bottom:16px"><b style="color:var(--adk)">${sel}</b> z ${all.length} ofert zaznaczonych do eksportu</div><div style="display:flex;gap:8px;margin-bottom:16px"><button class="btn ba" onclick="dlJ()">⬇ Pobierz oferty.json</button><button class="btn" id="cpB" onclick="cpJ()">📋 Kopiuj</button></div>${sel===0?'<div class="info ia">Żadna oferta nie jest zaznaczona. Wróć do zakładki Oferty i zaznacz checkboxy przy ofertach, które chcesz wyeksportować.</div>':''}<div class="jb">${H(j)}</div><div class="info ig" style="margin-top:12px">Pobierz → folder ze skryptem → <code>python allegro_aktualizator.py</code></div>`}
+
+// ======== ACTIONS ========
+function sw(t){const at=aT();if(S.tab==='editor'&&at)saveRTEs(at);S.tab=t;R()}
+function addT(){const t=mkT();S.templates.push(t);S.tid=t.id;S.tab='editor';R()}
+function selT(id){S.tid=id;S.tab='editor';R()}
+function delT(id){if(!confirm('Usunąć?'))return;S.templates=S.templates.filter(x=>x.id!==id);S.offers=S.offers.filter(x=>x.templateId!==id);if(S.tid===id){S.tid=S.templates[0]?.id||null;if(!S.tid)S.tab='templates'}R()}
+function dupT(id){const o=gT(id);if(!o)return;const c=JSON.parse(JSON.stringify(o));c.id=uid();c.name+=' (kopia)';c.sections.forEach(s=>s.id=uid());S.templates.push(c);R()}
+function expT(id){const t=gT(id);if(!t)return;const b=new Blob([JSON.stringify(t,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`szablon_${t.name.replace(/\s+/g,'_')}.json`;a.click()}
+function impTF(){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const t=JSON.parse(ev.target.result);t.id=uid();(t.sections||[]).forEach(s=>{if(!s.id)s.id=uid()});S.templates.push(t);S.tid=t.id;S.tab='editor';R();toast('Zaimportowano!')}catch(err){alert(err.message)}};r.readAsText(f)};i.click()}
+function uT(f,v){const t=aT();if(!t)return;saveRTEs(t);t[f]=v;if(f==='imageCount')t.imageOrderInDesc=(t.imageOrderInDesc||[]).filter(n=>n<=v);sv();R()}
+
+function addV(){const t=aT();if(!t)return;saveRTEs(t);const n=t.variables.length+1;const k='ZMIENNA'+n;t.variables.push({key:k,label:'Zmienna '+n,placeholder:''});S.offers.filter(o=>o.templateId===t.id).forEach(o=>{o.variables[k]=''});R()}
+function uV(i,f,v){const t=aT();if(!t)return;saveRTEs(t);const old=t.variables[i].key;if(f==='key')v=sanKey(v)||old; // sanitize
+t.variables[i][f]=v;if(f==='key'&&old!==v){S.offers.filter(o=>o.templateId===t.id).forEach(o=>{o.variables[v]=o.variables[old]||'';delete o.variables[old]});t.sections.forEach(s=>{if(s.content)s.content=s.content.split('{{'+old+'}}').join('{{'+v+'}}')})};sv();R()}
+function rV(i){const t=aT();if(!t)return;saveRTEs(t);const k=t.variables[i].key;t.variables.splice(i,1);S.offers.filter(o=>o.templateId===t.id).forEach(o=>delete o.variables[k]);R()}
+
+function addS(type){const t=aT();if(!t)return;saveRTEs(t);t.sections.push({id:uid(),type,content:''});sv();R()}
+function cST(i,v){const t=aT();if(!t)return;saveRTEs(t);t.sections[i].type=v;sv();R()}
+function rS(i){const t=aT();if(!t)return;saveRTEs(t);t.sections.splice(i,1);sv();R()}
+
+let _ds=null;function dS(e,i){_ds=i;e.dataTransfer.effectAllowed='move'}function oS(e,i){e.preventDefault();e.currentTarget.classList.add('dov')}function lS(e){e.currentTarget.classList.remove('dov')}function pS(e,i){e.preventDefault();e.currentTarget.classList.remove('dov');if(_ds===null||_ds===i)return;const t=aT();if(!t)return;saveRTEs(t);const it=t.sections.splice(_ds,1)[0];t.sections.splice(i,0,it);_ds=null;R()}function eS(){_ds=null}
+
+let _di=null;function dI(e,i){_di=i;e.dataTransfer.effectAllowed='move'}function oI(e,i){e.preventDefault();e.currentTarget.classList.add('dov')}function lI(e){e.currentTarget.classList.remove('dov')}function pI(e,i){e.preventDefault();document.querySelectorAll('.ioi').forEach(el=>el.classList.remove('dov'));if(_di===null||_di===i)return;const t=aT();if(!t)return;const it=t.imageOrderInDesc.splice(_di,1)[0];t.imageOrderInDesc.splice(i,0,it);_di=null;R()}function eI(){_di=null}
+function addIO(n){const t=aT();if(!t)return;saveRTEs(t);t.imageOrderInDesc.push(n);sv();R()}
+function rmIO(i){const t=aT();if(!t)return;saveRTEs(t);t.imageOrderInDesc.splice(i,1);sv();R()}
+function autoIO(){const t=aT();if(!t)return;saveRTEs(t);const c=isc(t);t.imageOrderInDesc=Array.from({length:Math.min(c,t.imageCount)},(_,i)=>i+1);R()}
+function clearIO(){const t=aT();if(!t)return;saveRTEs(t);t.imageOrderInDesc=[];sv();R()}
+
+function impDJ(){const v=prompt('Wklej JSON opisu (pole "description"):');if(!v)return;try{const d=JSON.parse(v);const t=aT();if(!t)return;saveRTEs(t);t.sections=[];let ii=0;const o=[];(d.sections||[]).forEach(s=>{const it=s.items||[];const hT=it.some(i=>i.type==='TEXT');const hI=it.some(i=>i.type==='IMAGE');const tp=hT&&hI?'text+image':hI?'image':'text';const tx=it.find(i=>i.type==='TEXT');t.sections.push({id:uid(),type:tp,content:tx?tx.content:''});if(hI){ii++;o.push(ii)}});t.imageOrderInDesc=o;R();toast(`${t.sections.length} sekcji!`)}catch(err){alert(err.message)}}
+
+function addOf(){const t=aT();if(!t)return;const o=mkO(t.id,t);S.offers.push(o);S.eo=o.id;R()}
+function tOf(id){S.eo=S.eo===id?null:id;R()}
+function togExp(id){const o=S.offers.find(x=>x.id===id);if(!o)return;o.exported=o.exported===false?true:false;sv();R()}
+function selAllExp(val){const t=aT();if(!t)return;oF(t.id).forEach(o=>o.exported=val);sv();R()}
+function uOfC(id,f,v){const o=S.offers.find(x=>x.id===id);if(!o)return;o[f]=v;sv();R()}
+function uOVC(id,k,v){const o=S.offers.find(x=>x.id===id);if(!o)return;o.variables[k]=v;sv()}
+function rmOf(id){S.offers=S.offers.filter(o=>o.id!==id);if(S.eo===id)S.eo=null;R()}
+function dOf(id){const o=S.offers.find(x=>x.id===id);if(!o)return;const c=JSON.parse(JSON.stringify(o));c.id=uid();c.offerId='';S.offers.push(c);S.eo=c.id;R()}
+function pvOf(id){S.po=id;S.tab='preview';R()}
+function dlJ(){const t=aT();if(!t)return;const j=gJ(t);const b=new Blob([j],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='oferty.json';a.click()}
+function cpJ(){const t=aT();if(!t)return;navigator.clipboard.writeText(gJ(t)).then(()=>{const b=document.getElementById('cpB');if(b){b.textContent='✓ Skopiowano!';setTimeout(()=>b.textContent='📋 Kopiuj',2000)}})}
+
+ld();R();
+</script>
+</body>
+</html>
